@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>My Visit Requests</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Prisoner Name</th>
+                <th>Inmate No.</th>
+                <th>Requested Time</th>
+                <th>Scheduled Time</th>
+                <th>Status</th>
+                <th>Reason (if Rejected)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for visit in visits %}
+            <tr>
+                <td>{{ visit.p_last_name }}, {{ visit.p_first_name }}</td>
+                <td>{{ visit.inmate_number }}</td>
+                <td>{{ visit.requested_datetime.strftime('%Y-%m-%d %I:%M %p') if visit.requested_datetime else 'N/A' }}</td>
+                <td>{{ visit.scheduled_datetime.strftime('%Y-%m-%d %I:%M %p') if visit.scheduled_datetime else 'N/A' }}</td>
+                <td>{{ visit.status }}</td>
+                <td>{{ visit.rejection_reason if visit.rejection_reason else '' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">You have not made any visit requests yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Add New Prisoner</h2>
+    <form method="post">
+        <div>
+            <label for="inmate_number">Inmate Number:</label>
+            <input type="text" id="inmate_number" name="inmate_number" required value="{{ prisoner.inmate_number if prisoner }}">
+        </div>
+        <div>
+            <label for="first_name">First Name:</label>
+            <input type="text" id="first_name" name="first_name" required value="{{ prisoner.first_name if prisoner }}">
+        </div>
+        <div>
+            <label for="last_name">Last Name:</label>
+            <input type="text" id="last_name" name="last_name" required value="{{ prisoner.last_name if prisoner }}">
+        </div>
+        <div>
+            <label for="date_of_birth">Date of Birth:</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ prisoner.date_of_birth if prisoner }}">
+        </div>
+        <div>
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender">
+                <option value="">Select...</option>
+                <option value="Male" {% if prisoner and prisoner.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if prisoner and prisoner.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if prisoner and prisoner.gender == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+        <div>
+            <label for="date_of_incarceration">Date of Incarceration:</label>
+            <input type="date" id="date_of_incarceration" name="date_of_incarceration" required value="{{ prisoner.date_of_incarceration if prisoner }}">
+        </div>
+         <div>
+            <label for="offense_details">Offense Details:</label>
+            <textarea id="offense_details" name="offense_details" rows="3" required>{{ prisoner.offense_details if prisoner }}</textarea>
+        </div>
+         <div>
+            <label for="sentence_details">Sentence Details:</label>
+            <textarea id="sentence_details" name="sentence_details" rows="2">{{ prisoner.sentence_details if prisoner }}</textarea>
+        </div>
+         <div>
+            <label for="cell_location">Cell/Location:</label>
+            <input type="text" id="cell_location" name="cell_location" value="{{ prisoner.cell_location if prisoner }}">
+        </div>
+         <!-- Status is usually 'Active' on add, maybe hide or default -->
+        <div>
+            <button type="submit">Add Prisoner</button>
+             <a href="{{ url_for('list_prisoners') }}"><button type="button" class="btn-secondary">Cancel</button></a>
+        </div>
+    </form>
+{% endblock %}

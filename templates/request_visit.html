@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Request a Visit</h2>
+    <form method="post">
+        <div>
+            <label for="prisoner_id">Select Prisoner:</label>
+            <select id="prisoner_id" name="prisoner_id" required>
+                <option value="">Select...</option>
+                {% for p in prisoners %}
+                    <option value="{{ p.prisoner_id }}">
+                        {{ p.last_name }}, {{ p.first_name }} (ID: {{ p.inmate_number }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="requested_datetime">Requested Date and Time:</label>
+            <input type="datetime-local" id="requested_datetime" name="requested_datetime" required>
+        </div>
+        <div>
+             <button type="submit">Submit Request</button>
+              <a href="{{ url_for('dashboard') }}"><button type="button" class="btn-secondary">Cancel</button></a>
+        </div>
+    </form>
+     {% if not prisoners %}
+        <p style="color: red;">No active prisoners found in the system to request a visit for.</p>
+     {% endif %}
+{% endblock %}

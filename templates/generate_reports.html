@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Generate Reports</h2>
+    <hr>
+
+    {# Report 1: Inmate Roster #}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>Current Inmate Roster</h5>
+        </div>
+        <div class="card-body">
+            <p>Generates a list of all currently active inmates.</p>
+            <a href="{{ url_for('report_inmate_roster') }}" class="btn btn-primary" target="_blank">Generate Roster (HTML)</a>
+            <a href="{{ url_for('report_inmate_roster', format='csv') }}" class="btn btn-success">Download Roster (CSV)</a>
+        </div>
+    </div>
+
+    {# Report 2: Visit Logs #}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>Visit Log Report</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('report_visit_log') }}" target="_blank">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label for="visit_start_date" class="form-label">Start Date:</label>
+                        <input type="date" class="form-control" id="visit_start_date" name="start_date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="visit_end_date" class="form-label">End Date:</label>
+                        <input type="date" class="form-control" id="visit_end_date" name="end_date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="visit_status" class="form-label">Status (Optional):</label>
+                        <select class="form-select" id="visit_status" name="status">
+                            <option value="">All</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 align-self-end">
+                         <button type="submit" name="report_format" value="html" class="btn btn-primary me-2">Generate Log (HTML)</button>
+                         <button type="submit" name="report_format" value="csv" class="btn btn-success">Download Log (CSV)</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {# Add more report sections here #}
+</div>
+{% endblock %}

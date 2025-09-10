@@ -1,0 +1,41 @@
+{% extends "layout.html" %} {# Or a simpler print-friendly layout #}
+{% block content %}
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+         <h3>{{ report_title }}</h3>
+         <button onclick="window.print()" class="btn btn-secondary btn-sm d-print-none">Print Report</button>
+    </div>
+    {% if prisoners %}
+    <table class="table table-bordered table-sm">
+        <thead>
+            <tr>
+                <th>Inmate No.</th>
+                <th>Last Name</th>
+                <th>First Name</th>
+                <th>Gender</th>
+                <th>Incarceration Date</th>
+                <th>Offense</th>
+                <th>Cell</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prisoners %}
+            <tr>
+                <td>{{ p.inmate_number }}</td>
+                <td>{{ p.last_name }}</td>
+                <td>{{ p.first_name }}</td>
+                <td>{{ p.gender if p.gender else 'N/A' }}</td>
+                <td>{{ p.date_of_incarceration.strftime('%Y-%m-%d') if p.date_of_incarceration else 'N/A' }}</td>
+                <td>{{ p.offense_details }}</td>
+                <td>{{ p.cell_location if p.cell_location else 'N/A' }}</td>
+                <td>{{ p.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="alert alert-info">No inmates found matching the criteria for this report.</p>
+    {% endif %}
+</div>
+{% endblock %}

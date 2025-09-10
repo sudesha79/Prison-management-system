@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Manage Users</h2>
+    <a href="{{ url_for('add_user') }}"><button>Add New User</button></a>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.full_name }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ 'Active' if user.is_active else 'Inactive' }}</td>
+                <td class="action-buttons">
+                    {% if user.user_id != session.user_id and user.user_id != 1 %} {# Prevent deactivating self or user 1 #}
+                    <form action="{{ url_for('toggle_user_active', user_id=user.user_id) }}" method="post" style="display:inline;">
+                         <button type="submit" class="{{ 'btn-danger' if user.is_active else 'btn-success' }}">
+                             {{ 'Deactivate' if user.is_active else 'Activate' }}
+                         </button>
+                    </form>
+                    {% else %}
+                     (Primary/Self)
+                    {% endif %}
+                     <!-- Add Edit/Delete buttons here later -->
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

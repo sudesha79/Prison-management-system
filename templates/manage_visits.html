@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Manage Visit Requests</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Visitor Name</th>
+                <th>Prisoner Name</th>
+                <th>Inmate No.</th>
+                <th>Requested Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for visit in visits %}
+            <tr>
+                <td>{{ visit.visitor_name }} ({{visit.visitor_username}})</td>
+                <td>{{ visit.p_lname }}, {{ visit.p_fname }}</td>
+                <td>{{ visit.inmate_number }}</td>
+                <td>{{ visit.requested_datetime.strftime('%Y-%m-%d %I:%M %p') if visit.requested_datetime else 'N/A'}}</td>
+                <td>
+                     {{ visit.status }}
+                     {% if visit.status == 'Approved' and visit.scheduled_datetime %}
+                        <br><small>(Scheduled: {{ visit.scheduled_datetime.strftime('%Y-%m-%d %I:%M %p') }})</small>
+                     {% endif %}
+                 </td>
+                <td class="action-buttons">
+                    {% if visit.status == 'Pending' %}
+                        <form action="{{ url_for('process_visit', visit_id=visit.visit_id) }}" method="post" style="border: 1px solid #ccc; padding: 10px; margin-top: 5px; border-radius: 5px;">
+                            <input type="hidden" name="action" value="approve">
+                            <label for="scheduled_datetime_{{visit.visit_id}}">Approve & Schedule:</label>
+                            <input type="datetime-local" id="scheduled_datetime_{{visit.visit_id}}" name="scheduled_datetime" required style="width: auto; margin-bottom: 5px;">
+                            <button type="submit" class="btn-success">Approve</button>
+                        </form>
+                         <form action="{{ url_for('process_visit', visit_id=visit.visit_id) }}" method="post" style="border: 1px solid #ccc; padding: 10px; margin-top: 5px; border-radius: 5px;">
+                            <input type="hidden" name="action" value="reject">
+                            <label for="rejection_reason_{{visit.visit_id}}">Reject Reason:</label>
+                            <input type="text" id="rejection_reason_{{visit.visit_id}}" name="rejection_reason" required style="width: auto; margin-bottom: 5px;">
+                            <button type="submit" class="btn-danger">Reject</button>
+                        </form>
+                    {% elif visit.status == 'Approved' %}
+                        <!-- Option to mark as Completed/NoShow could go here -->
+                        (Approved)
+                     {% else %}
+                        ({{ visit.status }})
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No visit requests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

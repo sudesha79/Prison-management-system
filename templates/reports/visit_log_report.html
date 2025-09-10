@@ -1,0 +1,84 @@
+{% extends "layout.html" %} {# Or a simpler print-friendly layout if you create one #}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>{{ report_title }}</h3>
+        <button onclick="window.print()" class="btn btn-secondary btn-sm d-print-none">Print Report</button>
+    </div>
+
+    <div class="mb-3 p-2 bg-light border rounded small d-print-none">
+        <strong>Report Criteria:</strong>
+        <p class="mb-0">Date Range: {{ start_date }} to {{ end_date }}</p>
+        <p class="mb-0">Status: {{ status_filter if status_filter else 'All' }}</p>
+    </div>
+
+    {% if visits %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Visit ID</th>
+                    <th>Prisoner Name</th>
+                    <th>Inmate No.</th>
+                    <th>Visitor Name</th>
+                    <th>Requested Time</th>
+                    <th>Scheduled Time</th>
+                    <th>Status</th>
+                    <th>Rejection Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for visit in visits %}
+                <tr>
+                    <td>{{ visit.visit_id }}</td>
+                    <td>{{ visit.prisoner_name }}</td>
+                    <td>{{ visit.inmate_number }}</td>
+                    <td>{{ visit.visitor_name }}</td>
+                    <td>{{ visit.requested_datetime.strftime('%Y-%m-%d %I:%M %p') if visit.requested_datetime else 'N/A' }}</td>
+                    <td>{{ visit.scheduled_datetime.strftime('%Y-%m-%d %I:%M %p') if visit.scheduled_datetime else 'N/A' }}</td>
+                    <td>{{ visit.status }}</td>
+                    <td>{{ visit.rejection_reason if visit.rejection_reason else '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="mt-2 small">Total Visits Found: {{ visits|length }}</p>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        No visits found matching the selected criteria for this report.
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Print-specific styles (optional but good for cleaner printouts) */
+    @media print {
+        body {
+            font-size: 10pt; /* Smaller font for print */
+        }
+        .navbar, .sidebar, .d-print-none {
+            display: none !important; /* Hide navigation and other non-print elements */
+        }
+        .main-content, .container, .table-responsive {
+            margin-left: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow: visible !important;
+        }
+        .table th, .table td {
+            padding: 0.25rem !important; /* Reduce padding in table cells for print */
+        }
+        .page-break { /* You can add <div class="page-break"></div> for manual page breaks if needed */
+            page-break-after: always;
+        }
+        .alert {
+            border: 1px solid #ccc;
+            background-color: #f9f9f9 !important;
+            color: #333 !important;
+        }
+    }
+</style>
+{% endblock %}

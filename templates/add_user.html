@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Add New User</h2>
+    <form method="post">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+         <div>
+            <label for="full_name">Full Name:</label>
+            <input type="text" id="full_name" name="full_name" required>
+        </div>
+        <div>
+            <label for="role">Role:</label>
+            <select id="role" name="role" required onchange="toggleRelationshipField()">
+                <option value="">Select Role...</option>
+                <option value="Admin">Admin</option>
+                <option value="Jailor">Jailor</option>
+                <option value="Visitor">Visitor</option>
+            </select>
+        </div>
+        <div id="relationship-field" style="display: none;"> {# Hidden by default #}
+             <label for="relationship">Relationship to Inmate (if Visitor):</label>
+            <input type="text" id="relationship" name="relationship">
+        </div>
+        <div>
+            <button type="submit">Add User</button>
+            <a href="{{ url_for('list_users') }}"><button type="button" class="btn-secondary">Cancel</button></a>
+        </div>
+    </form>
+
+    <script>
+        function toggleRelationshipField() {
+            var roleSelect = document.getElementById('role');
+            var relationshipDiv = document.getElementById('relationship-field');
+            if (roleSelect.value === 'Visitor') {
+                relationshipDiv.style.display = 'block';
+            } else {
+                relationshipDiv.style.display = 'none';
+            }
+        }
+        // Initial check in case the page reloads with Visitor selected
+         window.onload = toggleRelationshipField;
+    </script>
+{% endblock %}
